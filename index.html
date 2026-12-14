@@ -21,7 +21,7 @@ aside{display:block;max-width:330px;justify-self:end;line-height:1.9;padding:20p
 (async()=>{
 const unpack=async(name,count,type)=>{
 const parts=await Promise.all(Array.from({length:count},async(_,i)=>{
-const r=await fetch(name+i+'.bin?v=listings03');if(!r.ok)throw Error(name);return r.arrayBuffer()}));
+const r=await fetch(name+i+'.bin?v=towers06');if(!r.ok)throw Error(name);return r.arrayBuffer()}));
 return URL.createObjectURL(new Blob([await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()],{type}))
 };
 try{
